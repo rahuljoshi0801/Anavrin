@@ -1,3 +1,4 @@
+import { Asset } from "expo-asset";
 import * as ImageManipulator from "expo-image-manipulator";
 import { toByteArray } from "base64-js";
 import * as jpeg from "jpeg-js";
@@ -66,7 +67,11 @@ function jpegBase64ToRgbFloat32(base64: string): Float32Array {
 async function getOrLoadModel(): Promise<TfliteModel> {
   if (cachedModel) return cachedModel;
   const tfliteModule = await import("react-native-fast-tflite");
-  cachedModel = await tfliteModule.loadTensorflowModel(MODEL_ASSET, []);
+  const [{ localUri }] = await Asset.loadAsync(MODEL_ASSET);
+  if (!localUri?.startsWith("file://")) {
+    throw new Error("The food model could not be resolved to a local file.");
+  }
+  cachedModel = await tfliteModule.loadTensorflowModel({ url: localUri }, []);
   return cachedModel;
 }
 
@@ -92,11 +97,12 @@ export async function classifyMealPhoto(
   let model: TfliteModel;
   try {
     model = await getOrLoadModel();
-  } catch {
+  } catch (error) {
+    console.warn("Failed to load the food model", error);
     return {
       predictions: [],
       mode: "demo",
-      note: "Photo recognition couldn't load. Use a native build, not Expo Go, or choose a dish manually.",
+      note: "Photo recognition couldn't start. Tap a dish to retry or add it manually below.",
     };
   }
 
