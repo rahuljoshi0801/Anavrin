@@ -9,7 +9,7 @@ from PIL import Image
 from pathlib import Path
 from threading import Lock
 
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from storage import (
@@ -287,14 +287,13 @@ def too_large(_error):
 
 @app.route("/")
 def index():
-    """Serve the prototype UI."""
+    """Serve the work page for signed-in users; send guests to sign in."""
     user = current_user()
-    history = []
-    plan_preview = None
-    if user:
-        history = fetch_recent_check_ins(user["id"], limit=31)
-        latest_summary = history[0].get("summary") if history else None
-        plan_preview = generate_personalized_plan(history, latest_summary)
+    if not user:
+        return redirect(url_for("login_page"))
+    history = fetch_recent_check_ins(user["id"], limit=31)
+    latest_summary = history[0].get("summary") if history else None
+    plan_preview = generate_personalized_plan(history, latest_summary)
     web_food_options = {
         key: FOOD_NUTRITION[key] for key in WEB_FOOD_KEYS if key in FOOD_NUTRITION
     }
@@ -318,11 +317,15 @@ def index():
 
 @app.get("/login")
 def login_page():
+    if current_user():
+        return redirect(url_for("index"))
     return render_template("login.html")
 
 
 @app.get("/register")
 def register_page():
+    if current_user():
+        return redirect(url_for("index"))
     return render_template("register.html")
 
 
