@@ -1,0 +1,6 @@
+Flask>=3.0,<4.0
+Werkzeug>=3.0,<4.0
+numpy>=1.26
+pillow>=10.0
+# Lightweight inference for the bundled model. Training uses requirements-ml.txt.
+ai-edge-litert>=2.0,<3; python_version >= "3.11"

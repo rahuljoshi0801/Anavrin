@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "Anavrin",
+    "slug": "anavrin-fitness",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Anavrin uses the camera to scan your meal and identify Indian dishes.",
+        "NSPhotoLibraryUsageDescription": "Anavrin uses your photo library to analyze meal snapshots.",
+        "NSBluetoothAlwaysUsageDescription": "Anavrin connects to Bluetooth heart rate straps to track workout zones."
+      }
+    },
+    "android": {
+      "package": "com.anavrin.fitness",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF3EC",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACTIVITY_RECOGNITION",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.BLUETOOTH_CONNECT"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Anavrin needs camera access to scan meals and estimate nutrition.",
+          "photosPermission": "Anavrin needs photo library access to pick meal photos.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-sqlite",
+      [
+        "react-native-fast-tflite",
+        {
+          "enableCoreMLDelegate": true
+        }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "neverForLocation": true,
+          "bluetoothAlwaysPermission": "Anavrin connects to a heart rate sensor you select."
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Allow Anavrin to count steps during an active walk."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ccec87bb-2097-436a-a1f0-6cdb4b7a9be6"
+      }
+    }
+  }
+}

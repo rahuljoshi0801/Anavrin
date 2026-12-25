@@ -1,0 +1,30 @@
+{
+  "classCount": 96,
+  "labelsHash": "88559e91ae785e928df6bd10e69fa0d857a37b5058b42f2fd9aab0c64bcd31c4",
+  "splitCounts": {"train": 3997, "val": 901, "test": 901},
+  "featureSize": 1280,
+  "featureVersion": "6fce6d8411674dd3",
+  "quantization": "fp16",
+  "inputShape": [
+    1,
+    224,
+    224,
+    3
+  ],
+  "inputDtype": "float32",
+  "inputRange": [
+    0,
+    255
+  ],
+  "outputShape": [
+    1,
+    96
+  ],
+  "outputDtype": "float32",
+  "kerasVsTfliteMaxDiff": 0.00964,
+  "modelSizeMB": 4.56,
+  "testTop1Acc": 0.6515,
+  "testTop3Acc": 0.8202,
+  "testViews": 4,
+  "singleViewTop1Acc": 0.6115
+}

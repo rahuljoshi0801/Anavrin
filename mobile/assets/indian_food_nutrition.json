@@ -1,0 +1,1152 @@
+{
+  "roti": {
+    "displayName": "Roti / Chapati",
+    "servingLabel": "1 piece (40g)",
+    "calories": 120,
+    "proteinG": 3.5,
+    "carbsG": 20.0,
+    "fatG": 2.5,
+    "portions": { "small": 1, "medium": 2, "large": 3 },
+    "category": "bread"
+  },
+  "rice": {
+    "displayName": "Steamed Rice",
+    "servingLabel": "1 cup cooked (150g)",
+    "calories": 200,
+    "proteinG": 4.2,
+    "carbsG": 44.0,
+    "fatG": 0.4,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "grain"
+  },
+  "dal": {
+    "displayName": "Dal Tadka / Fry",
+    "servingLabel": "1 katori (150g)",
+    "calories": 150,
+    "proteinG": 8.5,
+    "carbsG": 20.0,
+    "fatG": 4.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "curry"
+  },
+  "sabzi": {
+    "displayName": "Mixed Veg Sabzi",
+    "servingLabel": "1 katori (150g)",
+    "calories": 130,
+    "proteinG": 3.5,
+    "carbsG": 14.0,
+    "fatG": 6.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "curry"
+  },
+  "paneer": {
+    "displayName": "Paneer Curry",
+    "servingLabel": "1 katori (150g)",
+    "calories": 260,
+    "proteinG": 13.0,
+    "carbsG": 9.0,
+    "fatG": 19.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "curry"
+  },
+  "idli": {
+    "displayName": "Idli",
+    "servingLabel": "1 piece (40g)",
+    "calories": 70,
+    "proteinG": 2.0,
+    "carbsG": 14.5,
+    "fatG": 0.4,
+    "portions": { "small": 2, "medium": 3, "large": 4 },
+    "category": "south_indian"
+  },
+  "dosa": {
+    "displayName": "Plain Dosa",
+    "servingLabel": "1 medium (100g)",
+    "calories": 165,
+    "proteinG": 3.8,
+    "carbsG": 29.0,
+    "fatG": 3.8,
+    "portions": { "small": 1, "medium": 1.5, "large": 2 },
+    "category": "south_indian"
+  },
+  "masala_dosa": {
+    "displayName": "Masala Dosa",
+    "servingLabel": "1 medium (180g)",
+    "calories": 320,
+    "proteinG": 6.5,
+    "carbsG": 48.0,
+    "fatG": 11.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "south_indian"
+  },
+  "curd": {
+    "displayName": "Curd / Dahi",
+    "servingLabel": "1 katori (150g)",
+    "calories": 100,
+    "proteinG": 5.2,
+    "carbsG": 7.0,
+    "fatG": 5.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "dairy"
+  },
+  "biryani": {
+    "displayName": "Biryani",
+    "servingLabel": "1 cup (200g)",
+    "calories": 290,
+    "proteinG": 9.0,
+    "carbsG": 42.0,
+    "fatG": 9.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "rice"
+  },
+  "butter_naan": {
+    "displayName": "Butter Naan",
+    "servingLabel": "1 piece (90g)",
+    "calories": 260,
+    "proteinG": 7.0,
+    "carbsG": 40.0,
+    "fatG": 8.0,
+    "portions": { "small": 1, "medium": 1.5, "large": 2 },
+    "category": "bread"
+  },
+  "chapati": {
+    "displayName": "Chapati",
+    "servingLabel": "1 piece (40g)",
+    "calories": 120,
+    "proteinG": 3.5,
+    "carbsG": 20.0,
+    "fatG": 2.5,
+    "portions": { "small": 1, "medium": 2, "large": 3 },
+    "category": "bread"
+  },
+  "chole_bhature": {
+    "displayName": "Chole Bhature",
+    "servingLabel": "1 plate (250g)",
+    "calories": 450,
+    "proteinG": 12.0,
+    "carbsG": 58.0,
+    "fatG": 19.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "meal"
+  },
+  "dal_makhani": {
+    "displayName": "Dal Makhani",
+    "servingLabel": "1 katori (150g)",
+    "calories": 220,
+    "proteinG": 8.5,
+    "carbsG": 22.0,
+    "fatG": 11.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "curry"
+  },
+  "dhokla": {
+    "displayName": "Dhokla",
+    "servingLabel": "2 pieces (100g)",
+    "calories": 160,
+    "proteinG": 6.0,
+    "carbsG": 26.0,
+    "fatG": 3.5,
+    "portions": { "small": 1, "medium": 2, "large": 3 },
+    "category": "snack"
+  },
+  "fried_rice": {
+    "displayName": "Veg Fried Rice",
+    "servingLabel": "1 cup (180g)",
+    "calories": 270,
+    "proteinG": 5.5,
+    "carbsG": 44.0,
+    "fatG": 8.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "rice"
+  },
+  "gulab_jamun": {
+    "displayName": "Gulab Jamun",
+    "servingLabel": "1 piece (50g)",
+    "calories": 175,
+    "proteinG": 2.5,
+    "carbsG": 26.0,
+    "fatG": 6.8,
+    "portions": { "small": 1, "medium": 2, "large": 3 },
+    "category": "dessert"
+  },
+  "jalebi": {
+    "displayName": "Jalebi",
+    "servingLabel": "2 pieces (50g)",
+    "calories": 190,
+    "proteinG": 1.0,
+    "carbsG": 33.0,
+    "fatG": 6.0,
+    "portions": { "small": 1, "medium": 1.5, "large": 2 },
+    "category": "dessert"
+  },
+  "kadai_paneer": {
+    "displayName": "Kadai Paneer",
+    "servingLabel": "1 katori (150g)",
+    "calories": 245,
+    "proteinG": 12.0,
+    "carbsG": 10.0,
+    "fatG": 17.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "curry"
+  },
+  "kulfi": {
+    "displayName": "Kulfi",
+    "servingLabel": "1 stick (70g)",
+    "calories": 180,
+    "proteinG": 4.0,
+    "carbsG": 20.0,
+    "fatG": 9.5,
+    "portions": { "small": 1, "medium": 1.5, "large": 2 },
+    "category": "dessert"
+  },
+  "momos": {
+    "displayName": "Veg Momos",
+    "servingLabel": "6 pieces (150g)",
+    "calories": 240,
+    "proteinG": 7.0,
+    "carbsG": 38.0,
+    "fatG": 6.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "snack"
+  },
+  "paani_puri": {
+    "displayName": "Pani Puri",
+    "servingLabel": "6 pieces (120g)",
+    "calories": 180,
+    "proteinG": 3.5,
+    "carbsG": 32.0,
+    "fatG": 4.5,
+    "portions": { "small": 1, "medium": 1.5, "large": 2 },
+    "category": "snack"
+  },
+  "pakode": {
+    "displayName": "Pakoda / Pakode",
+    "servingLabel": "4 pieces (100g)",
+    "calories": 280,
+    "proteinG": 6.0,
+    "carbsG": 24.0,
+    "fatG": 18.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "snack"
+  },
+  "pav_bhaji": {
+    "displayName": "Pav Bhaji",
+    "servingLabel": "1 plate (2 pav + bhaji)",
+    "calories": 400,
+    "proteinG": 10.0,
+    "carbsG": 56.0,
+    "fatG": 15.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "meal"
+  },
+  "poha": {
+    "displayName": "Poha",
+    "servingLabel": "1 plate (180g)",
+    "calories": 250,
+    "proteinG": 5.5,
+    "carbsG": 42.0,
+    "fatG": 6.8,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "breakfast"
+  },
+  "rajma": {
+    "displayName": "Rajma Curry",
+    "servingLabel": "1 katori (150g)",
+    "calories": 185,
+    "proteinG": 8.5,
+    "carbsG": 27.0,
+    "fatG": 4.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "curry"
+  },
+  "rajma_chawal": {
+    "displayName": "Rajma Chawal",
+    "servingLabel": "1 plate (150g rajma curry + 150g steamed rice)",
+    "calories": 385,
+    "proteinG": 12.7,
+    "carbsG": 71.0,
+    "fatG": 4.9,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "meal"
+  },
+  "samosa": {
+    "displayName": "Samosa",
+    "servingLabel": "1 piece (80g)",
+    "calories": 260,
+    "proteinG": 4.5,
+    "carbsG": 28.0,
+    "fatG": 14.5,
+    "portions": { "small": 1, "medium": 2, "large": 3 },
+    "category": "snack"
+  },
+  "tandoori_chicken": {
+    "displayName": "Tandoori Chicken",
+    "servingLabel": "1 leg+thigh piece (150g)",
+    "calories": 265,
+    "proteinG": 31.0,
+    "carbsG": 4.0,
+    "fatG": 13.5,
+    "portions": { "small": 1, "medium": 1.5, "large": 2 },
+    "category": "protein"
+  },
+  "upma": {
+    "displayName": "Upma",
+    "servingLabel": "1 bowl (180g)",
+    "calories": 220,
+    "proteinG": 5.5,
+    "carbsG": 34.0,
+    "fatG": 7.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "breakfast"
+  },
+  "vada_pav": {
+    "displayName": "Vada Pav",
+    "servingLabel": "1 piece (120g)",
+    "calories": 290,
+    "proteinG": 6.5,
+    "carbsG": 40.0,
+    "fatG": 12.0,
+    "portions": { "small": 1, "medium": 1.5, "large": 2 },
+    "category": "snack"
+  },
+  "biriyani": {
+    "displayName": "Biryani",
+    "servingLabel": "1 cup (200g)",
+    "calories": 290,
+    "proteinG": 9.0,
+    "carbsG": 42.0,
+    "fatG": 9.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "rice"
+  },
+  "bisibelebath": {
+    "displayName": "Bisi Bele Bath",
+    "servingLabel": "1 bowl (220g)",
+    "calories": 280,
+    "proteinG": 8.0,
+    "carbsG": 42.0,
+    "fatG": 9.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "rice"
+  },
+  "butternaan": {
+    "displayName": "Butter Naan",
+    "servingLabel": "1 piece (90g)",
+    "calories": 260,
+    "proteinG": 7.0,
+    "carbsG": 40.0,
+    "fatG": 8.0,
+    "portions": { "small": 1, "medium": 1.5, "large": 2 },
+    "category": "bread"
+  },
+  "chaat": {
+    "displayName": "Chaat",
+    "servingLabel": "1 plate (150g)",
+    "calories": 240,
+    "proteinG": 5.5,
+    "carbsG": 34.0,
+    "fatG": 9.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "snack"
+  },
+  "chappati": {
+    "displayName": "Chapati / Roti",
+    "servingLabel": "1 piece (40g)",
+    "calories": 120,
+    "proteinG": 3.5,
+    "carbsG": 20.0,
+    "fatG": 2.5,
+    "portions": { "small": 1, "medium": 2, "large": 3 },
+    "category": "bread"
+  },
+  "halwa": {
+    "displayName": "Halwa",
+    "servingLabel": "1 katori (100g)",
+    "calories": 320,
+    "proteinG": 4.0,
+    "carbsG": 44.0,
+    "fatG": 14.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "dessert"
+  },
+  "idly": {
+    "displayName": "Idli",
+    "servingLabel": "1 piece (40g)",
+    "calories": 70,
+    "proteinG": 2.0,
+    "carbsG": 14.5,
+    "fatG": 0.4,
+    "portions": { "small": 2, "medium": 3, "large": 4 },
+    "category": "south_indian"
+  },
+  "kathi_roll": {
+    "displayName": "Kathi Roll",
+    "servingLabel": "1 roll (180g)",
+    "calories": 360,
+    "proteinG": 12.0,
+    "carbsG": 42.0,
+    "fatG": 16.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "meal"
+  },
+  "meduvadai": {
+    "displayName": "Medu Vada",
+    "servingLabel": "1 piece (55g)",
+    "calories": 150,
+    "proteinG": 4.0,
+    "carbsG": 17.0,
+    "fatG": 7.5,
+    "portions": { "small": 1, "medium": 2, "large": 3 },
+    "category": "south_indian"
+  },
+  "noodles": {
+    "displayName": "Veg Hakka Noodles",
+    "servingLabel": "1 bowl (200g)",
+    "calories": 290,
+    "proteinG": 7.0,
+    "carbsG": 46.0,
+    "fatG": 8.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "meal"
+  },
+  "paniyaram": {
+    "displayName": "Paniyaram",
+    "servingLabel": "4 pieces (100g)",
+    "calories": 180,
+    "proteinG": 4.5,
+    "carbsG": 28.0,
+    "fatG": 5.5,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "south_indian"
+  },
+  "poori": {
+    "displayName": "Poori",
+    "servingLabel": "1 piece (35g)",
+    "calories": 115,
+    "proteinG": 2.2,
+    "carbsG": 14.0,
+    "fatG": 5.8,
+    "portions": { "small": 2, "medium": 3, "large": 4 },
+    "category": "bread"
+  },
+  "ven_pongal": {
+    "displayName": "Ven Pongal",
+    "servingLabel": "1 bowl (200g)",
+    "calories": 270,
+    "proteinG": 7.5,
+    "carbsG": 38.0,
+    "fatG": 10.0,
+    "portions": { "small": 0.75, "medium": 1.0, "large": 1.5 },
+    "category": "south_indian"
+  },
+  "adhirasam": {
+    "displayName": "Adhirasam",
+    "servingLabel": "1 piece (est.)",
+    "calories": 183,
+    "proteinG": 1.3,
+    "carbsG": 30.4,
+    "fatG": 6.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "aloo_gobi": {
+    "displayName": "Aloo Gobi",
+    "servingLabel": "150 g (est.)",
+    "calories": 159,
+    "proteinG": 2.8,
+    "carbsG": 9,
+    "fatG": 12.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "vegetable"
+  },
+  "aloo_matar": {
+    "displayName": "Aloo Matar",
+    "servingLabel": "150 g (est.)",
+    "calories": 151,
+    "proteinG": 5.2,
+    "carbsG": 14.6,
+    "fatG": 7.7,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "aloo_methi": {
+    "displayName": "Aloo Methi",
+    "servingLabel": "150 g (est.)",
+    "calories": 203,
+    "proteinG": 3.4,
+    "carbsG": 12.7,
+    "fatG": 15.1,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "vegetable"
+  },
+  "aloo_shimla_mirch": {
+    "displayName": "Aloo Shimla Mirch",
+    "servingLabel": "150 g (est.)",
+    "calories": 188,
+    "proteinG": 2.1,
+    "carbsG": 13.1,
+    "fatG": 14,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "vegetable"
+  },
+  "aloo_tikki": {
+    "displayName": "Aloo Tikki",
+    "servingLabel": "1 patty (est.)",
+    "calories": 137,
+    "proteinG": 2.3,
+    "carbsG": 18.4,
+    "fatG": 6.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "snack"
+  },
+  "anarsa": {
+    "displayName": "Anarsa",
+    "servingLabel": "1 piece (est.)",
+    "calories": 157,
+    "proteinG": 1,
+    "carbsG": 24.4,
+    "fatG": 6.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "ariselu": {
+    "displayName": "Ariselu",
+    "servingLabel": "1 piece (est.)",
+    "calories": 198,
+    "proteinG": 1.7,
+    "carbsG": 31.8,
+    "fatG": 7.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "bandar_laddu": {
+    "displayName": "Bandar Laddu",
+    "servingLabel": "1 piece (est.)",
+    "calories": 177,
+    "proteinG": 3.5,
+    "carbsG": 21.7,
+    "fatG": 8.8,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "basundi": {
+    "displayName": "Basundi",
+    "servingLabel": "1 small bowl (est.)",
+    "calories": 199,
+    "proteinG": 7.1,
+    "carbsG": 24.5,
+    "fatG": 8.5,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "bhatura": {
+    "displayName": "Bhatura",
+    "servingLabel": "1 piece (est.)",
+    "calories": 287,
+    "proteinG": 5.6,
+    "carbsG": 38.7,
+    "fatG": 11.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "bread"
+  },
+  "bhindi_masala": {
+    "displayName": "Bhindi Masala",
+    "servingLabel": "150 g (est.)",
+    "calories": 166,
+    "proteinG": 2.7,
+    "carbsG": 6.8,
+    "fatG": 13.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "vegetable"
+  },
+  "boondi": {
+    "displayName": "Boondi (plain)",
+    "servingLabel": "1 handful (est.)",
+    "calories": 148,
+    "proteinG": 4.5,
+    "carbsG": 11.6,
+    "fatG": 9.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "snack"
+  },
+  "butter_chicken": {
+    "displayName": "Butter Chicken",
+    "servingLabel": "150 g (est.)",
+    "calories": 206,
+    "proteinG": 16.4,
+    "carbsG": 5.6,
+    "fatG": 13,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "chak_hao_kheer": {
+    "displayName": "Chak-hao Kheer",
+    "servingLabel": "100 g (est.)",
+    "calories": 148,
+    "proteinG": 4.4,
+    "carbsG": 22.9,
+    "fatG": 4.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "cham_cham": {
+    "displayName": "Cham Cham",
+    "servingLabel": "60 g (est.)",
+    "calories": 78,
+    "proteinG": 0.9,
+    "carbsG": 17,
+    "fatG": 1.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "chana_masala": {
+    "displayName": "Chana Masala",
+    "servingLabel": "150 g (est.)",
+    "calories": 245,
+    "proteinG": 9.1,
+    "carbsG": 30,
+    "fatG": 10.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "chhena_kheeri": {
+    "displayName": "Chhena Kheeri",
+    "servingLabel": "120 g (est.)",
+    "calories": 126,
+    "proteinG": 5.4,
+    "carbsG": 12,
+    "fatG": 6.4,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "chicken_razala": {
+    "displayName": "Chicken Rezala",
+    "servingLabel": "1 bowl (est.)",
+    "calories": 255,
+    "proteinG": 26.4,
+    "carbsG": 6.6,
+    "fatG": 13.5,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "chicken_tikka": {
+    "displayName": "Chicken Tikka",
+    "servingLabel": "4 pieces (est.)",
+    "calories": 221,
+    "proteinG": 31.7,
+    "carbsG": 0.9,
+    "fatG": 9.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "chicken"
+  },
+  "chicken_tikka_masala": {
+    "displayName": "Chicken Tikka Masala",
+    "servingLabel": "1 bowl (est.)",
+    "calories": 262,
+    "proteinG": 24.8,
+    "carbsG": 4.7,
+    "fatG": 15.7,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "chikki": {
+    "displayName": "Peanut Chikki",
+    "servingLabel": "1 bar (est.)",
+    "calories": 146,
+    "proteinG": 3.7,
+    "carbsG": 15.9,
+    "fatG": 8.4,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "daal_baati_churma": {
+    "displayName": "Dal Baati Churma",
+    "servingLabel": "1 small plate (est.)",
+    "calories": 528,
+    "proteinG": 16.1,
+    "carbsG": 79.3,
+    "fatG": 18.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "meal"
+  },
+  "daal_puri": {
+    "displayName": "Dal Puri",
+    "servingLabel": "1 piece (est.)",
+    "calories": 206,
+    "proteinG": 6.8,
+    "carbsG": 29.1,
+    "fatG": 7.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "bread"
+  },
+  "dharwad_pedha": {
+    "displayName": "Dharwad Peda",
+    "servingLabel": "1 piece (est.)",
+    "calories": 117,
+    "proteinG": 3.4,
+    "carbsG": 14,
+    "fatG": 5.5,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "doodhpak": {
+    "displayName": "Doodhpak",
+    "servingLabel": "1 small bowl (est.)",
+    "calories": 172,
+    "proteinG": 5.4,
+    "carbsG": 24.7,
+    "fatG": 5.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "double_ka_meetha": {
+    "displayName": "Double Ka Meetha",
+    "servingLabel": "1 small bowl (est.)",
+    "calories": 297,
+    "proteinG": 5.9,
+    "carbsG": 37.3,
+    "fatG": 14.4,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "dum_aloo": {
+    "displayName": "Dum Aloo",
+    "servingLabel": "1 bowl (est.)",
+    "calories": 220,
+    "proteinG": 3.7,
+    "carbsG": 24.1,
+    "fatG": 12.7,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "gajar_ka_halwa": {
+    "displayName": "Gajar Ka Halwa",
+    "servingLabel": "100 g (est.)",
+    "calories": 173,
+    "proteinG": 3.1,
+    "carbsG": 18.5,
+    "fatG": 9.7,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "gavvalu": {
+    "displayName": "Gavvalu",
+    "servingLabel": "1 handful (est.)",
+    "calories": 164,
+    "proteinG": 2.1,
+    "carbsG": 25.1,
+    "fatG": 6.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "ghevar": {
+    "displayName": "Ghevar",
+    "servingLabel": "1 slice (est.)",
+    "calories": 272,
+    "proteinG": 2.7,
+    "carbsG": 38,
+    "fatG": 12.5,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "imarti": {
+    "displayName": "Imarti",
+    "servingLabel": "1 piece (est.)",
+    "calories": 194,
+    "proteinG": 3.5,
+    "carbsG": 32.3,
+    "fatG": 6.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "kachori": {
+    "displayName": "Dal Kachori",
+    "servingLabel": "1 piece (est.)",
+    "calories": 241,
+    "proteinG": 5.5,
+    "carbsG": 29.2,
+    "fatG": 11.4,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "snack"
+  },
+  "kadhi_pakoda": {
+    "displayName": "Kadhi Pakora",
+    "servingLabel": "1 bowl (est.)",
+    "calories": 214,
+    "proteinG": 8,
+    "carbsG": 18.1,
+    "fatG": 12.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "kajjikaya": {
+    "displayName": "Kajjikaya",
+    "servingLabel": "1 piece (est.)",
+    "calories": 206,
+    "proteinG": 2.4,
+    "carbsG": 27.1,
+    "fatG": 10.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "kakinada_khaja": {
+    "displayName": "Kakinada Khaja",
+    "servingLabel": "1 piece (est.)",
+    "calories": 216,
+    "proteinG": 2.1,
+    "carbsG": 34.3,
+    "fatG": 8.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "kalakand": {
+    "displayName": "Kalakand",
+    "servingLabel": "1 piece (est.)",
+    "calories": 132,
+    "proteinG": 5.1,
+    "carbsG": 15.9,
+    "fatG": 5.5,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "karela_bharta": {
+    "displayName": "Karela Bharta",
+    "servingLabel": "1 bowl (est.)",
+    "calories": 107,
+    "proteinG": 1.7,
+    "carbsG": 8,
+    "fatG": 8.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "vegetable"
+  },
+  "kofta": {
+    "displayName": "Malai Kofta",
+    "servingLabel": "1 bowl (est.)",
+    "calories": 308,
+    "proteinG": 7.7,
+    "carbsG": 21.4,
+    "fatG": 22.1,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "lassi": {
+    "displayName": "Sweet Lassi",
+    "servingLabel": "250 ml (est.)",
+    "calories": 89,
+    "proteinG": 3.2,
+    "carbsG": 16.3,
+    "fatG": 1.7,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "drink"
+  },
+  "ledikeni": {
+    "displayName": "Ledikeni",
+    "servingLabel": "1 piece (est.)",
+    "calories": 207,
+    "proteinG": 4.7,
+    "carbsG": 25.1,
+    "fatG": 10.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "litti_chokha": {
+    "displayName": "Litti Chokha",
+    "servingLabel": "1 litti + chokha (est.)",
+    "calories": 331,
+    "proteinG": 9.9,
+    "carbsG": 46.5,
+    "fatG": 13.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "meal"
+  },
+  "lyangcha": {
+    "displayName": "Lyangcha",
+    "servingLabel": "1 piece (est.)",
+    "calories": 222,
+    "proteinG": 5.2,
+    "carbsG": 27.9,
+    "fatG": 10.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "maach_jhol": {
+    "displayName": "Maach Jhol",
+    "servingLabel": "150 g (est.)",
+    "calories": 167,
+    "proteinG": 13.1,
+    "carbsG": 5.7,
+    "fatG": 10,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "makki_di_roti_sarson_da_saag": {
+    "displayName": "Makki Di Roti & Sarson Da Saag",
+    "servingLabel": "70 g roti + 120 g saag (est.)",
+    "calories": 290,
+    "proteinG": 6.1,
+    "carbsG": 23.3,
+    "fatG": 18.8,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "meal"
+  },
+  "malapua": {
+    "displayName": "Malpua",
+    "servingLabel": "1 piece (est.)",
+    "calories": 226,
+    "proteinG": 3.2,
+    "carbsG": 35.8,
+    "fatG": 8,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "misi_roti": {
+    "displayName": "Missi Roti",
+    "servingLabel": "1 roti (est.)",
+    "calories": 175,
+    "proteinG": 7.2,
+    "carbsG": 26.7,
+    "fatG": 4.8,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "bread"
+  },
+  "misti_doi": {
+    "displayName": "Mishti Doi",
+    "servingLabel": "1 small bowl (est.)",
+    "calories": 140,
+    "proteinG": 5.2,
+    "carbsG": 19,
+    "fatG": 5.1,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "dairy"
+  },
+  "modak": {
+    "displayName": "Steamed Modak",
+    "servingLabel": "1 piece (est.)",
+    "calories": 157,
+    "proteinG": 1.4,
+    "carbsG": 24.5,
+    "fatG": 6.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "mysore_pak": {
+    "displayName": "Mysore Pak",
+    "servingLabel": "1 piece (est.)",
+    "calories": 207,
+    "proteinG": 2.3,
+    "carbsG": 19.8,
+    "fatG": 13.6,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "naan": {
+    "displayName": "Plain Naan",
+    "servingLabel": "90 g (est.)",
+    "calories": 258,
+    "proteinG": 7.2,
+    "carbsG": 46.6,
+    "fatG": 4.5,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "bread"
+  },
+  "navrattan_korma": {
+    "displayName": "Navratan Korma",
+    "servingLabel": "1 bowl (est.)",
+    "calories": 234,
+    "proteinG": 5,
+    "carbsG": 18.3,
+    "fatG": 16.7,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "palak_paneer": {
+    "displayName": "Palak Paneer",
+    "servingLabel": "150 g (est.)",
+    "calories": 117,
+    "proteinG": 6.1,
+    "carbsG": 6.6,
+    "fatG": 7.1,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "paneer_butter_masala": {
+    "displayName": "Paneer Butter Masala",
+    "servingLabel": "150 g (est.)",
+    "calories": 218,
+    "proteinG": 10.5,
+    "carbsG": 14.6,
+    "fatG": 13.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "curry"
+  },
+  "phirni": {
+    "displayName": "Phirni",
+    "servingLabel": "120 g (est.)",
+    "calories": 139,
+    "proteinG": 4.2,
+    "carbsG": 19.3,
+    "fatG": 5.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "pithe": {
+    "displayName": "Coconut Pithe",
+    "servingLabel": "1 piece (est.)",
+    "calories": 179,
+    "proteinG": 1.8,
+    "carbsG": 31.7,
+    "fatG": 5.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "poornalu": {
+    "displayName": "Poornalu",
+    "servingLabel": "1 piece (est.)",
+    "calories": 184,
+    "proteinG": 4.3,
+    "carbsG": 26.3,
+    "fatG": 6.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "pootharekulu": {
+    "displayName": "Pootharekulu",
+    "servingLabel": "1 roll (est.)",
+    "calories": 159,
+    "proteinG": 1.2,
+    "carbsG": 19.8,
+    "fatG": 8.8,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "qubani_ka_meetha": {
+    "displayName": "Qubani Ka Meetha",
+    "servingLabel": "1 small bowl (est.)",
+    "calories": 166,
+    "proteinG": 2.2,
+    "carbsG": 37.9,
+    "fatG": 2.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "rabri": {
+    "displayName": "Rabri",
+    "servingLabel": "100 g (est.)",
+    "calories": 103,
+    "proteinG": 3.5,
+    "carbsG": 10.5,
+    "fatG": 5.3,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "ras_malai": {
+    "displayName": "Ras Malai",
+    "servingLabel": "100 g (est.)",
+    "calories": 136,
+    "proteinG": 1.6,
+    "carbsG": 29.2,
+    "fatG": 2.1,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "rasgulla": {
+    "displayName": "Rasgulla",
+    "servingLabel": "60 g with syrup (est.)",
+    "calories": 71,
+    "proteinG": 0.8,
+    "carbsG": 15.5,
+    "fatG": 1,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "sandesh": {
+    "displayName": "Sandesh",
+    "servingLabel": "1 piece (est.)",
+    "calories": 110,
+    "proteinG": 3.8,
+    "carbsG": 13.5,
+    "fatG": 4.7,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "shankarpali": {
+    "displayName": "Shankarpali",
+    "servingLabel": "1 handful (est.)",
+    "calories": 174,
+    "proteinG": 2.1,
+    "carbsG": 23.3,
+    "fatG": 8.2,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "sheer_korma": {
+    "displayName": "Sheer Khurma",
+    "servingLabel": "1 small bowl (est.)",
+    "calories": 228,
+    "proteinG": 6.6,
+    "carbsG": 31.3,
+    "fatG": 9.1,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "sheera": {
+    "displayName": "Sheera",
+    "servingLabel": "100 g (est.)",
+    "calories": 226,
+    "proteinG": 2.2,
+    "carbsG": 24.7,
+    "fatG": 13.4,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "shrikhand": {
+    "displayName": "Shrikhand",
+    "servingLabel": "100 g (est.)",
+    "calories": 107,
+    "proteinG": 5.3,
+    "carbsG": 16,
+    "fatG": 2.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "sohan_halwa": {
+    "displayName": "Sohan Halwa",
+    "servingLabel": "1 piece (est.)",
+    "calories": 202,
+    "proteinG": 2.4,
+    "carbsG": 23.2,
+    "fatG": 11.5,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "sohan_papdi": {
+    "displayName": "Soan Papdi",
+    "servingLabel": "1 piece (est.)",
+    "calories": 162,
+    "proteinG": 2.2,
+    "carbsG": 21.3,
+    "fatG": 7.9,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "sutar_feni": {
+    "displayName": "Sutar Feni",
+    "servingLabel": "1 small nest (est.)",
+    "calories": 198,
+    "proteinG": 2.2,
+    "carbsG": 27.4,
+    "fatG": 9.1,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  },
+  "unni_appam": {
+    "displayName": "Unniappam",
+    "servingLabel": "1 piece (est.)",
+    "calories": 141,
+    "proteinG": 1,
+    "carbsG": 20.2,
+    "fatG": 6.6,
+    "portions": { "small": 0.5, "medium": 1, "large": 1.5 },
+    "category": "sweet"
+  }
+}

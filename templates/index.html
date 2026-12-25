@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anavrin — AI Fitness &amp; Nutrition</title>
+    <meta name="description" content="AI-assisted fitness and nutrition platform designed for Indian users. Track food, workouts, steps, and heart rate." />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class ="app">
+      <header>
+        <div class="auth-strip">
+          <p class=" app-pill">Daily check-in  </p>
+          {% if user %}
+          <span>Signed in as <strong>{{ user.name }}</strong></span>
+          <button id="logout-btn" type="button" class="ghost-btn">Log out</button>
+          {% endif %}
+        </div>
+        <h1>Anavrin</h1>
+        <p class=" app-subtitle">
+          Log your meals, movement and heart rate for today.
+        </p>
+      </header>
+
+      {% if not user %}
+      <section class="auth-panel">
+        <div>
+          <h3>Create your account</h3>
+          <form id="register-form" class="stacked-form">
+            <input type="text" name="name" placeholder="Name" required />
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Sign up</button>
+          </form>
+        </div>
+        <div>
+          <h3>Already here?</h3>
+          <form id="login-form" class="stacked-form">
+            <input type="email" name="email" placeholder="Email" required />
+            <input type="password" name="password" placeholder="Password" required />
+            <button type="submit">Log in</button>
+          </form>
+        </div>
+        <p class="auth-note">
+          Logging in lets us remember your history and tailor the suggestions you see.
+        </p>
+      </section>
+      {% endif %}
+
+      <main>
+        <form id="fitness-form">
+          <section>
+            <h2>1. Add a meal</h2>
+            <p class="section-hint">
+              Use a close-up of one dish. Confirm a suggestion or choose foods manually.
+            </p>
+            <label>Meal
+              <select id="meal-slot"><option value="breakfast">Breakfast</option><option value="lunch" selected>Lunch</option><option value="dinner">Dinner</option><option value="snack">Snack</option></select>
+            </label>
+            <label class="file-upload">
+              <span>Choose a photo</span>
+              <input id="meal-photo" type="file" accept="image/*" />
+            </label>
+            <div id="plate" hidden><p>For several dishes, drag over each dish and confirm its match.</p>
+              <canvas id="plate-crop" aria-label="Select a dish by dragging over the photo"></canvas>
+            </div>
+            <small id="prediction-status" role="status"></small>
+            <div id="prediction-panel" class="hidden">
+              <h3>Possible matches for this dish</h3>
+              <ul id="prediction-list"></ul>
+            </div>
+          </section>
+
+          <section>
+            <h2>2. Confirm what you ate</h2>
+            <p class="section-hint">
+              Add as many dishes as you like. Adjust servings in quarter portions.
+            </p>
+            <div class="metrics-grid">
+              <label>Search<input type="search" id="dish-search" placeholder="Find a dish" /></label>
+              <label>Dish<select id="dish">
+                {% for item, info in food_options.items() %}
+                <option value="{{ item }}">{{ info.displayName }}</option>
+                {% endfor %}
+              </select></label>
+              <button type="button" id="add-dish">Add dish</button>
+            </div>
+            <div id="meal-items"></div>
+            <p id="meal-total" aria-live="polite"></p>
+          </section>
+
+          <section>
+            <h2>3. Body Stats</h2>
+            <p class="section-hint">
+              Choose your goal. Intake is compared with estimated maintenance.
+            </p>
+            <div class="metrics-grid">
+              <label>Your goal<select name="goal"><option>Maintain</option><option>Bulk</option><option>Cut</option></select></label>
+              <label>Energy formula<select name="sex"><option value="unspecified">Neutral</option><option value="female">Female</option><option value="male">Male</option></select></label>
+            </div>
+            <div class="metrics-grid metrics-grid--3">
+              <label>
+                Age (years)
+                <input
+                  type="number"
+                  name="age"
+                  id="body-age"
+                  min="10"
+                  max="120"
+                  step="1"
+                  placeholder="e.g. 25"
+                />
+                <small class="field-hint">Used for HR zones (default 30)</small>
+              </label>
+              <label>
+                Height (cm)
+                <input
+                  type="number"
+                  name="heightCm"
+                  min="80"
+                  max="250"
+                  step="0.1"
+                  placeholder="e.g., 168"
+                  required
+                />
+              </label>
+              <label>
+                Weight (kg)
+                <input
+                  type="number"
+                  name="weightKg"
+                  min="25"
+                  max="250"
+                  step="0.1"
+                  placeholder="e.g., 65"
+                  required
+                />
+              </label>
+            </div>
+          </section>
+
+          <section>
+            <h2>4. Workout</h2>
+            <p class="section-hint">
+              Choose Rest if you did not work out.
+            </p>
+            <label>
+              Intensity
+              <select name="workoutIntensity" id="workout-intensity-select">
+                <option value="rest">Rest</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+            <textarea
+              name="workoutNotes"
+              rows="3"
+              placeholder="Optional: note reps/sets or the type of workout for your own tracking."
+            ></textarea>
+          </section>
+
+          <!-- ── Heart Rate Monitor (Section 4b) ─────────────────────────── -->
+          <div class="hr-monitor-card" id="hr-monitor-card">
+            <div id="hr-compat-banner" class="hr-compat-warning hidden">
+              ⚠️ <span>Web Bluetooth is not supported in this browser. Use Chrome or Edge for live HR monitoring, or enter your BPM manually below.</span>
+            </div>
+
+            <div class="hr-header">
+              <h2 style="margin:0;font-size:1.1rem;text-transform:uppercase;letter-spacing:0.04em;">❤️ Heart Rate Monitor</h2>
+              <span class="hr-status-badge" id="hr-status-badge">Disconnected</span>
+              <button type="button" id="hr-connect-btn" aria-label="Connect Bluetooth heart-rate device">Connect Device</button>
+              <button type="button" id="hr-disconnect-btn" class="hidden" aria-label="Disconnect heart-rate device">Disconnect</button>
+            </div>
+
+            <!-- Age note shown when age is missing -->
+            <p class="hr-age-note hidden" id="hr-age-note">
+              ℹ️ No age entered — HR zones estimated using default age 30.
+              <a href="#body-age" id="hr-age-link">Add your age ↑</a>
+            </p>
+
+            <div class="hr-live-area">
+              <div class="hr-pulse-wrapper" id="hr-pulse-wrapper">
+                <div class="pulse-ring"></div>
+                <div class="pulse-ring"></div>
+                <span class="hr-heart-icon" id="hr-heart-icon">🤍</span>
+              </div>
+              <div class="bpm-display">
+                <span class="bpm-number" id="bpm-number" aria-live="polite" aria-label="Current heart rate">--</span>
+                <span class="bpm-label">BPM</span>
+              </div>
+              <span class="hr-zone-pill" id="hr-zone-pill">—</span>
+            </div>
+
+            <!-- Rolling SVG sparkline -->
+            <div class="hr-sparkline-wrap" id="hr-sparkline-wrap">
+              <svg id="hr-sparkline-svg" viewBox="0 0 600 80" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sparkGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff5f6d" stop-opacity="0.25"/>
+                    <stop offset="100%" stop-color="#ff5f6d" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <path id="sparkline-fill-path" class="sparkline-fill" d=""/>
+                <path id="sparkline-line-path" class="sparkline-path" d=""/>
+              </svg>
+            </div>
+
+            <!-- Analysis panel — appears after ≥30 readings -->
+            <div class="hr-analysis-panel hidden" id="hr-analysis-panel">
+              <h3>Session Analysis</h3>
+              <div class="hr-analysis-grid">
+                <div class="hr-metric-card">
+                  <div class="metric-val" id="hr-avg">—</div>
+                  <div class="metric-lbl">Avg BPM</div>
+                </div>
+                <div class="hr-metric-card">
+                  <div class="metric-val" id="hr-min">—</div>
+                  <div class="metric-lbl">Min BPM</div>
+                </div>
+                <div class="hr-metric-card">
+                  <div class="metric-val" id="hr-max">—</div>
+                  <div class="metric-lbl">Max BPM</div>
+                </div>
+                <div class="hr-metric-card">
+                  <div class="metric-val" id="hr-exertion">—</div>
+                  <div class="metric-lbl">Exertion</div>
+                </div>
+              </div>
+
+              <!-- Zone distribution bar -->
+              <div class="hr-zone-bar" id="hr-zone-bar">
+                <div class="hr-zone-bar-seg seg-rest"    id="zbar-rest"    style="width:20%"></div>
+                <div class="hr-zone-bar-seg seg-warmup"  id="zbar-warmup"  style="width:20%"></div>
+                <div class="hr-zone-bar-seg seg-fatburn" id="zbar-fatburn" style="width:20%"></div>
+                <div class="hr-zone-bar-seg seg-cardio"  id="zbar-cardio"  style="width:20%"></div>
+                <div class="hr-zone-bar-seg seg-peak"    id="zbar-peak"    style="width:20%"></div>
+              </div>
+              <div class="hr-zone-legend">
+                <span><span class="dot" style="background:#b2eedf"></span> Rest</span>
+                <span><span class="dot" style="background:#90cdf4"></span> Warm-up</span>
+                <span><span class="dot" style="background:#fbd38d"></span> Moderate</span>
+                <span><span class="dot" style="background:#fc8181"></span> Cardio</span>
+                <span><span class="dot" style="background:#e53e3e"></span> Peak</span>
+              </div>
+
+              <div class="hr-zone-times hidden" id="hr-zone-times"></div>
+              <div class="hr-insight-box hidden" id="hr-insight-box"></div>
+              <div class="hr-intensity-notice hidden" id="hr-intensity-notice"></div>
+              <button type="button" class="hr-apply-btn hidden" id="hr-apply-btn">
+                Apply detected intensity to form ↑
+              </button>
+            </div>
+
+            <!-- Manual BPM fallback -->
+            <div class="hr-manual-entry">
+              <label>
+                Or enter BPM manually:
+                <input type="number" id="hr-manual-bpm" min="30" max="250" placeholder="e.g. 145" aria-label="Manual heart rate BPM input" />
+              </label>
+              <label>
+                Resting HR (optional):
+                <input type="number" id="hr-resting-bpm" min="30" max="120" placeholder="e.g. 65" aria-label="Resting heart rate" />
+              </label>
+              <button type="button" id="hr-manual-log-btn" class="hr-manual-log-btn" aria-label="Log manually entered BPM">
+                Log BPM
+              </button>
+            </div>
+
+            <button type="button" id="hr-reset" class="ghost-btn">Clear session</button>
+            <p class="hr-disclaimer">
+              ⚕️ These are fitness estimates, not medical measurements.
+            </p>
+          </div>
+          <!-- ── end Heart Rate Monitor ─────────────────────────────────── -->
+
+          <section>
+            <h2>5. Steps</h2>
+            <p class="section-hint">
+              Enter your step count here
+            </p>
+            <label>
+              Daily step count
+              <input type="number" name="steps" min="0" value="0" max="250000" />
+            </label>
+          </section>
+
+
+
+          <button type="submit">{% if user %}Save today’s log{% else %}Show summary{% endif %}</button>
+
+        </form>
+
+        <section id="result" class="hidden">
+          <h2>Daily reflection</h2>
+          <p class="section-hint">
+            Here’s what today looks like. Small steps count, so celebrate them.
+          </p>
+          <div class="summary-grid">
+            <article>
+              <h3>Calorie Intake</h3>
+              <p id="calorie-intake">-</p>
+            </article>
+            <article>
+              <h3>Activity calories</h3>
+              <p id="calories-burned">-</p>
+            </article>
+            <article>
+              <h3>Maintenance Target</h3>
+              <p id="maintenance-calories">-</p>
+            </article>
+            <article>
+              <h3>Your goal</h3>
+              <p id="recommended-goal">-</p>
+            </article>
+            <article>
+              <h3>BMI</h3>
+              <p id="bmi-value">-</p>
+              <small id="bmi-category">-</small>
+            </article>
+          </div>
+          <p id="summary-note" class="summary-note hidden"></p>
+
+          <!-- Daily Fitness Summary card -->
+          <div class="daily-summary-card hidden" id="daily-summary-card">
+            <h3 class="daily-summary-title">Today's Fitness Summary</h3>
+            <div class="daily-summary-grid">
+              <div class="ds-item">
+                <span class="ds-icon">❤️</span>
+                <div>
+                  <div class="ds-val" id="ds-hr">—</div>
+                  <div class="ds-lbl">Avg Heart Rate</div>
+                </div>
+              </div>
+              <div class="ds-item">
+                <span class="ds-icon">🔥</span>
+                <div>
+                  <div class="ds-val" id="ds-intensity">—</div>
+                  <div class="ds-lbl">Workout Intensity</div>
+                </div>
+              </div>
+              <div class="ds-item">
+                <span class="ds-icon">🚶</span>
+                <div>
+                  <div class="ds-val" id="ds-steps">—</div>
+                  <div class="ds-lbl">Steps</div>
+                </div>
+              </div>
+              <div class="ds-item">
+                <span class="ds-icon">🍛</span>
+                <div>
+                  <div class="ds-val" id="ds-food">—</div>
+                  <div class="ds-lbl">Food Intake</div>
+                </div>
+              </div>
+              <div class="ds-item">
+                <span class="ds-icon">⚡</span>
+                <div>
+                  <div class="ds-val" id="ds-maintenance">—</div>
+                  <div class="ds-lbl">Est. Maintenance</div>
+                </div>
+              </div>
+              <div class="ds-item">
+                <span class="ds-icon">🎯</span>
+                <div>
+                  <div class="ds-val" id="ds-goal">—</div>
+                  <div class="ds-lbl">Your goal</div>
+                </div>
+              </div>
+              <div class="ds-item" id="ds-exertion-item" style="display:none;">
+                <span class="ds-icon">📊</span>
+                <div>
+                  <div class="ds-val" id="ds-exertion">—</div>
+                  <div class="ds-lbl">Exertion Estimate</div>
+                </div>
+              </div>
+            </div>
+            <p class="ds-insight" id="ds-insight"></p>
+          </div>
+        </section>
+
+
+        {% if user %}
+        <section id="history-section">
+          <h2>Anavrin · Last 7 days</h2>
+          <p>Daily intake in kcal. A dash means no check-in.</p>
+          <div id="week-chart"></div>
+          <p id="month-summary"></p>
+          <div class="metrics-grid">
+            <button id="week-csv" type="button">Download CSV</button>
+            <button id="week-print" type="button">Print or save PDF</button>
+          </div>
+          <h3>Recent check-ins</h3>
+          <ul class="history-list" id="entries"></ul>
+        </section>
+        {% endif %}
+      </main>
+    </div>
+
+    <script type="application/json" id="nutrition-data">{{ catalog | tojson }}</script>
+    <script type="application/json" id="history-data">{{ history | tojson }}</script>
+    <script src="{{ url_for('static', filename='meals.js') }}"></script>
+    <script>
+      const summaryNote = document.getElementById("summary-note");
+      const resultSection = document.getElementById("result");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const formData         = new FormData(form);
+        if (localDate() !== logDay) {
+          alert("The day has changed. Reload to log today’s meals.");
+          return;
+        }
+        const workoutIntensity = formData.get("workoutIntensity") || "rest";
+        const workoutNotes     = String(formData.get("workoutNotes") || "").trim();
+        const steps            = Number(formData.get("steps") || 0);
+        const heightCm         = Number(formData.get("heightCm") || 0);
+        const weightKg         = Number(formData.get("weightKg") || 0);
+        const age              = Number(formData.get("age") || 30);
+
+        // Gather HR data from the monitor module
+        const hrAnalysis = await window._hrGetAnalysis?.() || null;
+        const hrReadings = window._hrGetReadings?.() || [];
+        const restingBpm = window._hrGetRestingBpm?.() || 65;
+
+        const payload = { foodItems: items, day: logDay, goal: formData.get("goal"), sex: formData.get("sex"), workoutIntensity, workoutNotes, steps, heightCm, weightKg, age, restingBpm };
+        if (hrAnalysis) {
+          payload.hrAvgBpm   = hrAnalysis.avgBpm;
+          payload.hrMinBpm   = hrAnalysis.minBpm;
+          payload.hrMaxBpm   = hrAnalysis.maxBpm;
+          payload.hrZones    = hrAnalysis.zones;
+          payload.hrInferred = hrAnalysis.inferredIntensity;
+          payload.hrExertion = hrAnalysis.exertionScore;
+          payload.hrDuration = hrAnalysis.durationSeconds;
+        } else if (!hrReadings.length && saved?.hrSummary && !window._hrState.cleared) {
+          const previous = saved.hrSummary;
+          Object.assign(payload, {hrAvgBpm: previous.avgBpm,hrMinBpm: previous.minBpm,
+            hrMaxBpm: previous.maxBpm,hrZones: previous.zones,hrInferred: previous.intensity,
+            hrExertion: previous.exertion,hrDuration: previous.duration});
+        } else if (hrReadings.length > 0) {
+          payload.hrAvgBpm = Math.round(hrReadings.reduce((a, b) => a + b, 0) / hrReadings.length);
+        }
+
+        try {
+          const response = await fetch("/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            throw new Error((await response.json()).error || "Could not save this log.");
+          }
+
+          const data = await response.json();
+          document.getElementById("calorie-intake").textContent =
+            data.calorieIntake + " kcal";
+          document.getElementById("calories-burned").textContent =
+            data.caloriesBurned + " kcal";
+          document.getElementById("maintenance-calories").textContent =
+            data.maintenanceCalories + " kcal";
+          document.getElementById("recommended-goal").textContent =
+            data.recommendedGoal;
+          const bmiValueEl = document.getElementById("bmi-value");
+          const bmiCategoryEl = document.getElementById("bmi-category");
+          if (data.bmi) {
+            bmiValueEl.textContent = data.bmi.toFixed(1);
+            bmiCategoryEl.textContent = data.bmiCategory || "";
+          } else {
+            bmiValueEl.textContent = "—";
+            bmiCategoryEl.textContent = "Not enough data";
+          }
+
+          const delta = data.balanceCalories;
+          summaryNote.textContent = delta == null ? "No food logged yet." :
+            delta === 0 ? "Intake matches estimated maintenance." :
+            Math.abs(delta) + " kcal " + (delta < 0 ? "below" : "above") + " estimated maintenance so far.";
+          if (data.history) renderWeek(data.history);
+          summaryNote.classList.remove("hidden");
+
+          // ── Daily Fitness Summary card ──────────────────────────────────
+          const summaryCard = document.getElementById("daily-summary-card");
+          const hrAnalysisData = data.hrSummary;
+          document.getElementById("ds-steps").textContent       = steps.toLocaleString() + " steps";
+          document.getElementById("ds-food").textContent        = data.calorieIntake + " kcal";
+          document.getElementById("ds-maintenance").textContent = data.maintenanceCalories + " kcal";
+          document.getElementById("ds-goal").textContent        = data.recommendedGoal;
+          const effectiveIntensity = data.effectiveIntensity;
+          document.getElementById("ds-intensity").textContent   = effectiveIntensity.charAt(0).toUpperCase() + effectiveIntensity.slice(1);
+          document.getElementById("ds-hr").textContent = hrAnalysisData?.avgBpm ? hrAnalysisData.avgBpm + " BPM" : "Not measured";
+          const dsExertionItem = document.getElementById("ds-exertion-item");
+          if (hrAnalysisData?.exertion != null) {
+            document.getElementById("ds-exertion").textContent = hrAnalysisData.exertion + "/100";
+            dsExertionItem.style.display = "";
+          } else { dsExertionItem.style.display = "none"; }
+          const macros = data.macros;
+          document.getElementById("ds-insight").textContent =
+            macros.proteinG + " g protein · " + macros.carbsG + " g carbs · " + macros.fatG + " g fat";
+          summaryCard.classList.remove("hidden");
+
+          resultSection.classList.remove("hidden");
+          resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (error) {
+          alert(error.message);
+          console.error(error);
+        }
+      });
+      async function postJSON(url, payload) {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) {
+          const err = await response.json().catch(() => ({}));
+          throw new Error(err.error || "Something went wrong");
+        }
+        return response.json();
+      }
+
+      const registerForm = document.getElementById("register-form");
+      registerForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(registerForm);
+        try {
+          await postJSON("/register", {
+            name: formData.get("name"),
+            email: formData.get("email"),
+            password: formData.get("password"),
+          });
+          location.reload();
+        } catch (error) {
+          alert(error.message);
+        }
+      });
+
+      const loginForm = document.getElementById("login-form");
+      loginForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const formData = new FormData(loginForm);
+        try {
+          await postJSON("/login", {
+            email: formData.get("email"),
+            password: formData.get("password"),
+          });
+          location.reload();
+        } catch (error) {
+          alert(error.message);
+        }
+      });
+
+      const logoutBtn = document.getElementById("logout-btn");
+      logoutBtn?.addEventListener("click", async () => {
+        try {
+          await postJSON("/logout", {});
+          location.reload();
+        } catch (error) {
+          alert(error.message);
+        }
+      });
+
+      // ── Heart Rate Monitor ─────────────────────────────────────────────────
+    </script>
+    <script src="{{ url_for('static', filename='heart_rate.js') }}"></script>
+  </body>
+</html>

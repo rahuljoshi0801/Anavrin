@@ -1,0 +1,30 @@
+export const colors = {
+  bg: "#f4f3f6",
+  bgWarm: "#fff3ec",
+  card: "#ffffff",
+  cardWarm: "#fff9f5",
+  indigo: "#1f2a44",
+  text: "#132f40",
+  muted: "#6d7a87",
+  subtle: "#8a95a3",
+  sunset: "#ff6f61",
+  orange: "#ff934f",
+  rose: "#ff5f6d",
+  mint: "#e0f5f2",
+  mintText: "#0b6b5c",
+  warningBg: "#fff9db",
+  warningBorder: "#f5c842",
+  warningText: "#7a5c00",
+  border: "rgba(30, 41, 59, 0.08)",
+  protein: "#2563eb",
+  carbs: "#f59e0b",
+  fat: "#ef4444",
+};
+
+export const radius = {
+  sm: 10,
+  md: 14,
+  lg: 20,
+  xl: 26,
+  pill: 999,
+};

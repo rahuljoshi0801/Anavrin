@@ -1,0 +1,5 @@
+{
+  "sources": [
+    { "name": "food20", "path": "data/raw" }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "20 dishes": {
+    "model": {
+      "classCount": 20,
+      "featureSize": 1280,
+      "featureVersion": "2351ad66d1e69379",
+      "quantization": "fp16",
+      "inputShape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "inputRange": [
+        0,
+        255
+      ],
+      "inputDtype": "float32",
+      "outputShape": [
+        1,
+        20
+      ],
+      "outputDtype": "float32",
+      "modelSizeMB": 4.31,
+      "kerasVsTfliteMaxDiff": 0.001765,
+      "testViews": 4,
+      "testTop1Acc": 0.863,
+      "testTop3Acc": 0.9589,
+      "splitCounts": {
+        "train": 1287,
+        "val": 268,
+        "test": 292
+      },
+      "bestEpoch": 9,
+      "validationAccuracy": 0.8582,
+      "seed": 42,
+      "labelsHash": "86a02825c4f8bf8b930f05c857c762312e3d63c9d0c1ec9c447c4cd9953de4c6"
+    },
+    "perClassTop1": {
+      "biriyani": {
+        "correct": 15,
+        "tested": 15
+      },
+      "bisibelebath": {
+        "correct": 13,
+        "tested": 16
+      },
+      "butternaan": {
+        "correct": 14,
+        "tested": 16
+      },
+      "chaat": {
+        "correct": 12,
+        "tested": 15
+      },
+      "chappati": {
+        "correct": 9,
+        "tested": 13
+      },
+      "dhokla": {
+        "correct": 11,
+        "tested": 13
+      },
+      "dosa": {
+        "correct": 10,
+        "tested": 15
+      },
+      "gulab_jamun": {
+        "correct": 15,
+        "tested": 16
+      },
+      "halwa": {
+        "correct": 11,
+        "tested": 15
+      },
+      "idly": {
+        "correct": 14,
+        "tested": 15
+      },
+      "kathi_roll": {
+        "correct": 14,
+        "tested": 15
+      },
+      "meduvadai": {
+        "correct": 15,
+        "tested": 15
+      },
+      "noodles": {
+        "correct": 15,
+        "tested": 15
+      },
+      "paniyaram": {
+        "correct": 13,
+        "tested": 14
+      },
+      "poori": {
+        "correct": 10,
+        "tested": 15
+      },
+      "samosa": {
+        "correct": 14,
+        "tested": 15
+      },
+      "tandoori_chicken": {
+        "correct": 13,
+        "tested": 13
+      },
+      "upma": {
+        "correct": 11,
+        "tested": 15
+      },
+      "vada_pav": {
+        "correct": 14,
+        "tested": 14
+      },
+      "ven_pongal": {
+        "correct": 9,
+        "tested": 12
+      }
+    }
+  },
+  "25 dishes": {
+    "model": {
+      "classCount": 25,
+      "featureSize": 1280,
+      "featureVersion": "ac9d8bc4ff6e8ceb",
+      "quantization": "fp16",
+      "inputShape": [
+        1,
+        224,
+        224,
+        3
+      ],
+      "inputRange": [
+        0,
+        255
+      ],
+      "inputDtype": "float32",
+      "outputShape": [
+        1,
+        25
+      ],
+      "outputDtype": "float32",
+      "modelSizeMB": 4.32,
+      "kerasVsTfliteMaxDiff": 0.005811,
+      "testViews": 4,
+      "testTop1Acc": 0.8343,
+      "testTop3Acc": 0.9458,
+      "splitCounts": {
+        "train": 1462,
+        "val": 303,
+        "test": 332
+      },
+      "bestEpoch": 12,
+      "validationAccuracy": 0.8251,
+      "seed": 42,
+      "labelsHash": "c7c1d5b8bfcec9f31eb1499339b844c73e7a4aa2536cf4973e7423bbf1f3937e"
+    },
+    "perClassTop1": {
+      "biriyani": {
+        "correct": 12,
+        "tested": 15
+      },
+      "bisibelebath": {
+        "correct": 10,
+        "tested": 16
+      },
+      "butternaan": {
+        "correct": 13,
+        "tested": 16
+      },
+      "chaat": {
+        "correct": 13,
+        "tested": 15
+      },
+      "chappati": {
+        "correct": 9,
+        "tested": 13
+      },
+      "dal": {
+        "correct": 6,
+        "tested": 8
+      },
+      "dal_makhani": {
+        "correct": 7,
+        "tested": 8
+      },
+      "dhokla": {
+        "correct": 13,
+        "tested": 13
+      },
+      "dosa": {
+        "correct": 10,
+        "tested": 15
+      },
+      "gulab_jamun": {
+        "correct": 13,
+        "tested": 16
+      },
+      "halwa": {
+        "correct": 12,
+        "tested": 15
+      },
+      "idly": {
+        "correct": 15,
+        "tested": 15
+      },
+      "jalebi": {
+        "correct": 8,
+        "tested": 8
+      },
+      "kadai_paneer": {
+        "correct": 5,
+        "tested": 8
+      },
+      "kathi_roll": {
+        "correct": 12,
+        "tested": 15
+      },
+      "meduvadai": {
+        "correct": 14,
+        "tested": 15
+      },
+      "noodles": {
+        "correct": 14,
+        "tested": 15
+      },
+      "paniyaram": {
+        "correct": 13,
+        "tested": 14
+      },
+      "poha": {
+        "correct": 6,
+        "tested": 8
+      },
+      "poori": {
+        "correct": 13,
+        "tested": 15
+      },
+      "samosa": {
+        "correct": 14,
+        "tested": 15
+      },
+      "tandoori_chicken": {
+        "correct": 13,
+        "tested": 13
+      },
+      "upma": {
+        "correct": 12,
+        "tested": 15
+      },
+      "vada_pav": {
+        "correct": 14,
+        "tested": 14
+      },
+      "ven_pongal": {
+        "correct": 6,
+        "tested": 12
+      }
+    }
+  }
+}
