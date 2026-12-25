@@ -31,6 +31,10 @@ The scanner recognizes 96 dish categories, one crop at a time. A photo cannot me
 - Run `.\.venv\Scripts\python -m unittest discover -s tests -v` and `node --test tests/heart_rate.test.cjs`. Tests use a temporary database.
 - See [mobile setup and device checks](mobile/README.md) and [the model pipeline](ml/README.md).
 
-## Author
+## Screenrecording
 
-Rahul Joshi
+<https://drive.google.com/file/d/19gCFKG9OGlsFDItmZqIZqhGitCo6ULLH/view?usp=sharing>
+
+## Team member
+
+-Rahul Joshi

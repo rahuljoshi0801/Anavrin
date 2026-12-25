@@ -20,6 +20,43 @@ const nutrition = load("engine/nutrition");
 const tdee = load("engine/tdee");
 const hr = load("engine/hr");
 
+test("scanner retries an unresolved Android asset and reuses the local model", async (context) => {
+  const warn = context.mock.method(console, "warn", () => {});
+  const file = "file:///data/user/0/com.anavrin.fitness/cache/model.tflite";
+  const urls = ["assets_indian_food_mobilenet", file];
+  const loads = [];
+  const classifier = load("ml/foodClassifier", {
+    "../../assets/indian_food_mobilenet.tflite": 12,
+    "./foodViews": load("ml/foodViews"),
+    "expo-asset": {Asset: {loadAsync: async (id) => {
+      assert.equal(id, 12);
+      return [{localUri: urls.shift()}];
+    }}},
+    "react-native-fast-tflite": {loadTensorflowModel: async (source) => {
+      loads.push(source);
+      const scores = new Float32Array(classifier.CLASS_NAMES.length);
+      scores[0] = 1;
+      return {run: async () => [scores.buffer]};
+    }},
+    "expo-image-manipulator": {
+      SaveFormat: {JPEG: "jpeg"},
+      manipulateAsync: async () => ({base64: "AA=="}),
+    },
+    "jpeg-js": {decode: () => ({width: 224, height: 224, data: new Uint8Array(224 * 224 * 3)})},
+  });
+
+  const failed = await classifier.classifyMealPhoto("file:///meal.jpg");
+  assert.deepEqual(failed.predictions, []);
+  assert.doesNotMatch(failed.note, /Expo Go/);
+  assert.equal(warn.mock.callCount(), 1);
+  assert.deepEqual(loads, []);
+  for (const photo of ["meal.jpg", "snack.jpg"]) {
+    const result = await classifier.classifyMealPhoto("file:///" + photo);
+    assert.equal(result.predictions[0].label, classifier.CLASS_NAMES[0]);
+  }
+  assert.deepEqual(loads, [{url: file}]);
+});
+
 function storage(db) {
   const sqlite = {openDatabaseAsync: async () => ({
     execAsync:async sql => db.exec(sql),
